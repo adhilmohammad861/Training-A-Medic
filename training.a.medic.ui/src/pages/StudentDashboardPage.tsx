@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'react';
+import { Navigate, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { getMyAssignments, type AssignmentSummaryDto } from '../api/examAssignments';
 import '../exam.css';
 
@@ -33,6 +35,7 @@ function daysUntil(iso: string) {
 
 // ── Single assignment card ─────────────────────────────────────────────────
 function AssignmentCard({ a, status }: { a: AssignmentSummaryDto; status: DashboardStatus }) {
+  const navigate = useNavigate();
   const badgeLabel: Record<DashboardStatus, string> = {
     pending:   'Pending',
     upcoming:  'Upcoming',
@@ -76,7 +79,7 @@ function AssignmentCard({ a, status }: { a: AssignmentSummaryDto; status: Dashbo
       {status === 'pending' && (
         <button
           className="exam-btn primary assignment-card-action"
-          onClick={() => alert(`Starting "${a.testTitle}" — test runner coming in next sprint!`)}
+          onClick={() => navigate(`/exam/take/${a.id}`)}
         >
           Start Test →
         </button>
@@ -118,11 +121,15 @@ function DashboardSection({
 
 // ── Page ───────────────────────────────────────────────────────────────────
 export function StudentDashboardPage() {
+  const { user } = useAuth();
+  const isAdmin = user?.roles.some((r) => ['admin', 'superadmin'].includes(r.toLowerCase()));
+
   const [assignments, setAssignments] = useState<AssignmentSummaryDto[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (isAdmin) return; // don't fetch — will redirect below
     (async () => {
       try {
         const res = await getMyAssignments();
@@ -133,7 +140,10 @@ export function StudentDashboardPage() {
         setLoading(false);
       }
     })();
-  }, []);
+  }, [isAdmin]);
+
+  // Admins have no student assignments — redirect to their home
+  if (isAdmin) return <Navigate to="/admin" replace />;
 
   const grouped = {
     pending:   assignments.filter((a) => getDashboardStatus(a) === 'pending'),

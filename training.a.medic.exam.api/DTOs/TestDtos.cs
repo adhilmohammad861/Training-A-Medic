@@ -56,3 +56,15 @@ public record PagedResult<T>(
     int PageSize,
     int TotalCount
 );
+
+public record QuestionBankDto(
+    Guid Id,
+    string Text,
+    string Topic,
+    string OptionA,
+    string OptionB,
+    string OptionC,
+    string OptionD,
+    string CorrectAnswer,
+    int TimerSeconds
+);

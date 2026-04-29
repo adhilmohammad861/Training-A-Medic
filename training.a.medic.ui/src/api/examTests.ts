@@ -60,3 +60,30 @@ export const deleteTest = (id: string) =>
 
 export const getQuestions = () =>
   examApi.get<QuestionDto[]>('/questions');
+
+// ── Question Bank (EXAM-007) ──────────────────────────────────────────────
+
+export interface QuestionBankDto {
+  id: string;
+  text: string;
+  topic: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  correctAnswer: string;
+  timerSeconds: number;
+}
+
+export const getQuestionBank = (params: {
+  page?: number;
+  pageSize?: number;
+  topic?: string;
+  search?: string;
+}) => examApi.get<PagedResult<QuestionBankDto>>('/questions', { params });
+
+export const getQuestionTopics = () =>
+  examApi.get<string[]>('/questions/topics');
+
+export const getQuestionById = (id: string) =>
+  examApi.get<QuestionBankDto>(`/questions/${id}`);

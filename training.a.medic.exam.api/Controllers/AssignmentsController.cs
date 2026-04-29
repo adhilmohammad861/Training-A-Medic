@@ -141,6 +141,10 @@ public class AssignmentsController(AppDbContext db, IAuthService auth) : Control
         var user = auth.GetCurrentUser(GetBearerToken());
         if (user is null) return Unauthorized();
 
+        // Resolve exam_db student by email (JWT sub ≠ exam_db student GUID)
+        var student = await db.Students.FirstOrDefaultAsync(s => s.Email == user.Name);
+        if (student is null) return Forbid();
+
         var assignment = await db.Assignments
             .Include(a => a.Test)
                 .ThenInclude(t => t.TestQuestions)
@@ -149,7 +153,7 @@ public class AssignmentsController(AppDbContext db, IAuthService auth) : Control
 
         if (assignment is null) return NotFound(new { error = "Assignment not found." });
 
-        if (assignment.StudentId != user.Id) return Forbid();
+        if (assignment.StudentId != student.Id) return Forbid();
 
         if (assignment.Status == AssignmentStatus.Expired || assignment.Status == AssignmentStatus.Cancelled)
             return BadRequest(new { error = "This assignment is no longer available." });
@@ -179,6 +183,92 @@ public class AssignmentsController(AppDbContext db, IAuthService auth) : Control
         ));
     }
 
+    // POST /api/assignments/{id}/start — student enters the test (marks as InProgress)
+    [HttpPost("{id:guid}/start")]
+    public async Task<IActionResult> Start(Guid id)
+    {
+        var user = auth.GetCurrentUser(GetBearerToken());
+        if (user is null) return Unauthorized();
+
+        var student = await db.Students.FirstOrDefaultAsync(s => s.Email == user.Name);
+        if (student is null) return Forbid();
+
+        var assignment = await db.Assignments.FindAsync(id);
+        if (assignment is null) return NotFound(new { error = "Assignment not found." });
+        if (assignment.StudentId != student.Id) return Forbid();
+
+        if (assignment.Status == AssignmentStatus.Completed)
+            return BadRequest(new { error = "This test has already been submitted." });
+
+        if (assignment.Status == AssignmentStatus.Expired || assignment.Status == AssignmentStatus.Cancelled)
+            return BadRequest(new { error = "This assignment is no longer available." });
+
+        if (DateTime.UtcNow < assignment.StartDate)
+            return BadRequest(new { error = "This test has not started yet." });
+
+        // Idempotent — already in progress is fine
+        if (assignment.Status != AssignmentStatus.Completed)
+            assignment.Status = AssignmentStatus.Active;
+
+        await db.SaveChangesAsync();
+        return Ok(new { message = "Test started." });
+    }
+
+    // POST /api/assignments/{id}/answers — record a single answer during the test
+    [HttpPost("{id:guid}/answers")]
+    public async Task<IActionResult> RecordAnswer(Guid id, [FromBody] SubmitAnswerRequest req)
+    {
+        var user = auth.GetCurrentUser(GetBearerToken());
+        if (user is null) return Unauthorized();
+
+        var student = await db.Students.FirstOrDefaultAsync(s => s.Email == user.Name);
+        if (student is null) return Forbid();
+
+        var assignment = await db.Assignments.FindAsync(id);
+        if (assignment is null) return NotFound(new { error = "Assignment not found." });
+        if (assignment.StudentId != student.Id) return Forbid();
+
+        if (assignment.Status == AssignmentStatus.Completed)
+            return BadRequest(new { error = "This test has already been submitted." });
+
+        db.Answers.Add(new Answer
+        {
+            AssignmentId     = id,
+            QuestionId       = req.QuestionId,
+            SelectedOption   = req.SelectedOption,
+            TimeTakenSeconds = req.TimeTakenSeconds,
+            AnsweredAt       = DateTime.UtcNow
+        });
+
+        await db.SaveChangesAsync();
+        return Ok(new { message = "Answer recorded." });
+    }
+
+    // POST /api/assignments/{id}/violations — log a single browser violation event
+    [HttpPost("{id:guid}/violations")]
+    public async Task<IActionResult> LogViolation(Guid id, [FromBody] LogViolationRequest req)
+    {
+        var user = auth.GetCurrentUser(GetBearerToken());
+        if (user is null) return Unauthorized();
+
+        var student = await db.Students.FirstOrDefaultAsync(s => s.Email == user.Name);
+        if (student is null) return Forbid();
+
+        var assignment = await db.Assignments.FindAsync(id);
+        if (assignment is null) return NotFound(new { error = "Assignment not found." });
+        if (assignment.StudentId != student.Id) return Forbid();
+
+        db.Violations.Add(new Violation
+        {
+            AssignmentId = id,
+            Type         = req.Type,
+            OccurredAt   = DateTime.UtcNow
+        });
+
+        await db.SaveChangesAsync();
+        return Ok(new { message = "Violation logged." });
+    }
+
     // POST /api/assignments/{id}/complete — student submits answers and marks test as completed
     [HttpPost("{id:guid}/complete")]
     public async Task<IActionResult> Complete(Guid id, [FromBody] CompleteAssignmentRequest req)
@@ -186,9 +276,13 @@ public class AssignmentsController(AppDbContext db, IAuthService auth) : Control
         var user = auth.GetCurrentUser(GetBearerToken());
         if (user is null) return Unauthorized();
 
+        // Resolve exam_db student by email (JWT sub ≠ exam_db student GUID)
+        var student = await db.Students.FirstOrDefaultAsync(s => s.Email == user.Name);
+        if (student is null) return Forbid();
+
         var assignment = await db.Assignments.FindAsync(id);
         if (assignment is null) return NotFound(new { error = "Assignment not found." });
-        if (assignment.StudentId != user.Id) return Forbid();
+        if (assignment.StudentId != student.Id) return Forbid();
 
         if (assignment.Status == AssignmentStatus.Expired || assignment.Status == AssignmentStatus.Cancelled)
             return BadRequest(new { error = "This assignment is no longer available." });

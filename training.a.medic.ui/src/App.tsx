@@ -14,6 +14,8 @@ import { TestBuilderPage } from './pages/TestBuilderPage';
 import { AssignmentPage } from './pages/AssignmentPage';
 import { StudentDashboardPage } from './pages/StudentDashboardPage';
 import { AdminMonitorPage } from './pages/AdminMonitorPage';
+import { TakeTestPage } from './pages/TakeTestPage';
+import { QuestionBankPage } from './pages/QuestionBankPage';
 import './shell.css';
 
 // ── Persistent top navbar ─────────────────────────────────────────────────
@@ -33,6 +35,7 @@ function AppShell({ children }: { children: ReactNode }) {
     location.pathname === '/admin' || location.pathname.startsWith('/exam/tests');
   const assignmentsActive = location.pathname.startsWith('/exam/assignments');
   const monitorActive = location.pathname.startsWith('/exam/monitor');
+  const questionsActive = location.pathname.startsWith('/exam/questions');
 
   return (
     <div className="shell">
@@ -63,6 +66,12 @@ function AppShell({ children }: { children: ReactNode }) {
               onClick={() => navigate('/exam/monitor')}
             >
               Monitor
+            </button>
+            <button
+              className={`shell-tab${questionsActive ? ' active' : ''}`}
+              onClick={() => navigate('/exam/questions')}
+            >
+              Question Bank
             </button>
           </div>
         )}
@@ -121,6 +130,8 @@ export default function App() {
       <Route path="/exam/tests/:id/edit"     element={<Shell role="Admin">                <TestBuilderPage />    </Shell>} />
       <Route path="/exam/assignments"        element={<Shell role={['Admin','SuperAdmin']}><AssignmentPage />    </Shell>} />
       <Route path="/exam/monitor"            element={<Shell role={['Admin','SuperAdmin']}><AdminMonitorPage /> </Shell>} />
+      <Route path="/exam/take/:id"            element={<RequireAuth><TakeTestPage /></RequireAuth>} />
+      <Route path="/exam/questions"            element={<Shell role={['Admin','SuperAdmin']}><QuestionBankPage /></Shell>} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

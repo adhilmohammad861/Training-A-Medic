@@ -108,3 +108,45 @@ export const getAssignmentAnswers = (id: string) =>
 
 export const getAssignmentViolations = (id: string) =>
   examApi.get<ViolationDto[]>(`/assignments/${id}/violations`);
+
+// ── Take Test (EXAM-005) ───────────────────────────────────────────────────
+
+export interface TestQuestionDto {
+  id: string;
+  text: string;
+  topic: string;
+  optionA: string;
+  optionB: string;
+  optionC: string;
+  optionD: string;
+  timerSeconds: number;
+}
+
+export interface AssignmentQuestionsDto {
+  assignmentId: string;
+  testTitle: string;
+  endDate: string;
+  questions: TestQuestionDto[];
+}
+
+export const getAssignmentQuestions = (id: string) =>
+  examApi.get<AssignmentQuestionsDto>(`/assignments/${id}/questions`);
+
+export const startAssignment = (id: string) =>
+  examApi.post(`/assignments/${id}/start`);
+
+export const recordAnswer = (
+  id: string,
+  data: { questionId: string; selectedOption: string; timeTakenSeconds: number },
+) => examApi.post(`/assignments/${id}/answers`, data);
+
+export const logViolation = (id: string, type: string) =>
+  examApi.post(`/assignments/${id}/violations`, { type });
+
+export const completeAssignment = (
+  id: string,
+  data: {
+    answers: { questionId: string; selectedOption: string; timeTakenSeconds: number }[];
+    violations: string[];
+  },
+) => examApi.post(`/assignments/${id}/complete`, data);

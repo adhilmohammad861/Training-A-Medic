@@ -52,6 +52,10 @@ public record SubmitAnswerRequest(
     int TimeTakenSeconds
 );
 
+public record LogViolationRequest(
+    string Type
+);
+
 public record CompleteAssignmentRequest(
     List<SubmitAnswerRequest> Answers,
     List<string> Violations
