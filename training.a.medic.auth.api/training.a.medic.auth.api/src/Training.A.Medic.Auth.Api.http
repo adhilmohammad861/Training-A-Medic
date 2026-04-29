@@ -1,0 +1,8 @@
+@Training.A.Medic.Auth.Api_HostAddress = http://localhost:5037
+
+### Swagger (open in browser)
+# {{Training.A.Medic.Auth.Api_HostAddress}}/swagger
+
+### Sample protected call (set Bearer token from login first)
+GET {{Training.A.Medic.Auth.Api_HostAddress}}/api/me
+Authorization: Bearer {{token}}

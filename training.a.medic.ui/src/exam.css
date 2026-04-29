@@ -1,0 +1,360 @@
+/* ── Exam module layout ── */
+.exam-page { display: flex; flex-direction: column; gap: 24px; max-width: 1200px; margin: 0 auto; padding: 32px 24px; }
+.exam-page-header { display: flex; align-items: center; justify-content: space-between; }
+.exam-page-header h1 { font-size: 1.6rem; font-weight: 700; }
+
+/* ── Status messages ── */
+.exam-status-msg { color: #666; font-size: 0.95rem; }
+.exam-status-msg.error { color: #d32f2f; background: #fde8e8; padding: 12px 16px; border-radius: 8px; }
+
+/* ── Buttons ── */
+.exam-btn {
+  padding: 8px 18px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: all 0.15s;
+}
+.exam-btn:hover { background: #f0f0f0; }
+.exam-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.exam-btn.primary { background: #3b5bdb; color: white; border-color: #3b5bdb; }
+.exam-btn.primary:hover:not(:disabled) { background: #2f4ac4; }
+.exam-btn.secondary { background: #6c757d; color: white; border-color: #6c757d; }
+.exam-btn.secondary:hover:not(:disabled) { background: #5a6268; }
+.exam-btn.danger { background: #d32f2f; color: white; border-color: #d32f2f; }
+.exam-btn.danger:hover:not(:disabled) { background: #b71c1c; }
+.exam-btn.sm { padding: 4px 12px; font-size: 0.82rem; }
+
+/* ── Forms ── */
+.exam-form-group { display: flex; flex-direction: column; gap: 6px; }
+.exam-form-group label { font-size: 0.85rem; font-weight: 600; color: #444; }
+.exam-form-input {
+  padding: 9px 13px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.95rem;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+.exam-form-input:focus { border-color: #3b5bdb; }
+textarea.exam-form-input { resize: vertical; }
+.exam-form-group select { padding: 9px 13px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.95rem; width: 100%; }
+.exam-form-group-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+/* ── Tests table ── */
+.exam-tests-table { width: 100%; border-collapse: collapse; background: white; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+.exam-tests-table th, .exam-tests-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid #eee; }
+.exam-tests-table th { background: #f8f9fa; font-size: 0.82rem; font-weight: 700; color: #666; text-transform: uppercase; letter-spacing: 0.04em; }
+.exam-tests-table tr:last-child td { border-bottom: none; }
+.exam-tests-table td.actions { display: flex; gap: 8px; }
+
+/* ── Badges ── */
+.exam-badge { padding: 3px 10px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; text-transform: uppercase; }
+.exam-badge.draft { background: #fff3cd; color: #856404; }
+.exam-badge.published { background: #d1e7dd; color: #0a5e34; }
+.exam-badge.active { background: #d1e7dd; color: #0a5e34; }
+.exam-badge.expired { background: #f8d7da; color: #842029; }
+.exam-badge.completed { background: #cfe2ff; color: #084298; }
+.exam-badge.cancelled { background: #e2e3e5; color: #41464b; }
+
+/* ── Pagination ── */
+.exam-pagination { display: flex; align-items: center; gap: 16px; justify-content: center; margin-top: 8px; }
+.exam-pagination button { padding: 6px 14px; border-radius: 6px; border: 1px solid #ddd; background: white; cursor: pointer; }
+.exam-pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* ── Builder panels ── */
+.exam-builder-panels { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.exam-panel { background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 20px; display: flex; flex-direction: column; gap: 12px; max-height: 600px; overflow-y: auto; }
+.exam-panel-title { font-size: 1.05rem; font-weight: 700; }
+.exam-panel-subtitle { font-size: 0.85rem; color: #666; }
+.exam-filter-row { display: flex; gap: 10px; }
+.exam-filter-row input, .exam-filter-row select { flex: 1; }
+
+/* ── Question cards ── */
+.exam-question-card { padding: 12px 14px; border: 1px solid #eee; border-radius: 8px; cursor: pointer; transition: all 0.15s; }
+.exam-question-card:hover:not(.selected) { border-color: #3b5bdb; background: #f0f4ff; }
+.exam-question-card.selected { background: #e8efff; border-color: #3b5bdb; cursor: default; }
+.exam-question-topic { font-size: 0.75rem; font-weight: 700; color: #3b5bdb; text-transform: uppercase; letter-spacing: 0.04em; }
+.exam-question-text { font-size: 0.9rem; margin: 4px 0; }
+.exam-question-timer { font-size: 0.78rem; color: #888; }
+.exam-added-badge { font-size: 0.75rem; color: #0a5e34; font-weight: 600; }
+
+/* ── Sortable items ── */
+.exam-sortable-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid #eee; border-radius: 8px; background: white; margin-bottom: 8px; }
+.exam-drag-handle { cursor: grab; color: #aaa; font-size: 1.2rem; padding: 0 4px; }
+.exam-drag-handle:active { cursor: grabbing; }
+.exam-item-index { font-size: 0.85rem; color: #888; min-width: 20px; }
+.exam-item-content { flex: 1; }
+
+/* ── Builder footer ── */
+.exam-builder-footer { display: flex; gap: 12px; justify-content: flex-end; padding-top: 8px; }
+
+/* ── Assignment card ── */
+.exam-card { background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 24px; }
+.exam-card h2 { font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
+.exam-alert { padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; margin-bottom: 12px; }
+.exam-alert.error { background: #fde8e8; color: #d32f2f; }
+.exam-alert.success { background: #d1e7dd; color: #0a5e34; }
+.exam-radio-group { display: flex; gap: 24px; }
+.exam-radio-group label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+
+/* ── Admin Dashboard ── */
+.admin-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.admin-header h1 { font-size: 1.7rem; font-weight: 700; margin: 0; }
+.admin-subtitle { font-size: 0.88rem; color: #666; margin: 4px 0 0; }
+.admin-header-actions { display: flex; gap: 10px; align-items: center; }
+
+.admin-stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.admin-stat-card { background: white; border-radius: 10px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); padding: 16px 24px; min-width: 120px; text-align: center; }
+.admin-stat-value { display: block; font-size: 2rem; font-weight: 700; color: #1a1a2e; }
+.admin-stat-value.published { color: #0a5e34; }
+.admin-stat-value.draft { color: #856404; }
+.admin-stat-label { font-size: 0.78rem; color: #888; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; }
+
+.admin-action-error { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.admin-dismiss { background: none; border: none; cursor: pointer; font-size: 1rem; color: #d32f2f; padding: 0 4px; }
+
+.admin-empty { text-align: center; padding: 48px 24px; background: white; border-radius: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.08); display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.admin-empty p { font-size: 1.05rem; color: #888; margin: 0; }
+
+.admin-test-title { display: block; font-weight: 600; }
+.admin-test-desc { display: block; font-size: 0.8rem; color: #888; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 320px; }
+
+.admin-row-busy { opacity: 0.6; pointer-events: none; }
+
+/* ── Student Dashboard ──────────────────────────────────────────────────── */
+.student-dashboard { max-width: 900px; }
+
+.dashboard-subtitle {
+  font-size: 0.9rem;
+  color: #888;
+  margin: 0;
+}
+
+/* Section */
+.dashboard-section { margin-bottom: 36px; }
+
+.dashboard-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #555;
+  margin: 0 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e8e8f0;
+}
+.dashboard-section.pending   .dashboard-section-title { color: #1a56db; border-color: #bfdbfe; }
+.dashboard-section.upcoming  .dashboard-section-title { color: #6d28d9; border-color: #ddd6fe; }
+.dashboard-section.completed .dashboard-section-title { color: #065f46; border-color: #a7f3d0; }
+.dashboard-section.missed    .dashboard-section-title { color: #991b1b; border-color: #fecaca; }
+
+.dashboard-section-count {
+  background: #f0f0f8;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 1px 8px;
+  color: #555;
+}
+
+.dashboard-empty {
+  color: #aaa;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin: 0;
+  padding: 8px 0;
+}
+
+/* Cards grid */
+.dashboard-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Individual card */
+.assignment-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-left: 4px solid #ddd;
+  transition: box-shadow 0.15s;
+}
+.assignment-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.assignment-card.pending   { border-left-color: #3b82f6; }
+.assignment-card.upcoming  { border-left-color: #8b5cf6; }
+.assignment-card.completed { border-left-color: #10b981; }
+.assignment-card.missed    { border-left-color: #ef4444; background: #fff8f8; }
+
+.assignment-card-header { display: flex; align-items: center; }
+
+.assignment-card-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.assignment-card-badge.pending   { background: #dbeafe; color: #1d4ed8; }
+.assignment-card-badge.upcoming  { background: #ede9fe; color: #6d28d9; }
+.assignment-card-badge.completed { background: #d1fae5; color: #065f46; }
+.assignment-card-badge.missed    { background: #fee2e2; color: #991b1b; }
+
+.assignment-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.assignment-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: #666;
+}
+.assignment-card-sep { color: #ccc; }
+.assignment-card-deadline { color: #444; }
+.assignment-card-deadline.missed { color: #ef4444; }
+.assignment-card-countdown { color: #888; }
+.assignment-card-completed-date { color: #065f46; font-weight: 600; }
+
+.assignment-card-note {
+  font-size: 0.82rem;
+  color: #888;
+  margin: 0;
+  font-style: italic;
+}
+.assignment-card-note.missed { color: #b91c1c; }
+
+.assignment-card-action { margin-top: 4px; align-self: flex-start; }
+
+/* Empty state when zero assignments */
+.dashboard-empty-state {
+  text-align: center;
+  padding: 64px 24px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+  color: #888;
+}
+.dashboard-empty-note { font-size: 0.85rem; color: #aaa; margin-top: 8px; }
+
+/* ── Admin Activity Monitor ──────────────────────────────────────────────────── */
+.monitor-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.monitor-filter-label { font-size: 0.85rem; font-weight: 600; color: #444; }
+.monitor-filter-select {
+  padding: 7px 12px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.monitor-count { font-size: 0.85rem; color: #888; margin-left: 4px; }
+
+/* Monitor table row highlight */
+.monitor-table tr.monitor-row-selected { background: #f0f4ff; }
+
+/* Status badges */
+.monitor-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.monitor-badge-active     { background: #e3f2fd; color: #1565c0; }
+.monitor-badge-completed  { background: #e8f5e9; color: #2e7d32; }
+.monitor-badge-expired    { background: #fff3e0; color: #e65100; }
+.monitor-badge-cancelled  { background: #fce4ec; color: #880e4f; }
+
+/* Violation count cell */
+.monitor-violation-count {
+  display: inline-block;
+  min-width: 24px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #888;
+}
+.monitor-violation-count.danger { color: #d32f2f; }
+
+/* Detail panel */
+.monitor-detail-panel {
+  background: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.monitor-detail-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.monitor-detail-student {
+  margin-left: 12px;
+  font-size: 0.88rem;
+  color: #666;
+}
+.monitor-detail-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 2px solid #eee;
+  padding-bottom: 0;
+}
+.monitor-detail-tab {
+  padding: 7px 18px;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #666;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.15s, border-color 0.15s;
+}
+.monitor-detail-tab.active { color: #3b5bdb; border-bottom-color: #3b5bdb; }
+.monitor-detail-tab:hover:not(.active) { color: #333; }
+
+/* Violation type pill */
+.monitor-violation-type {
+  display: inline-block;
+  padding: 2px 10px;
+  background: #fce4ec;
+  color: #880e4f;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+

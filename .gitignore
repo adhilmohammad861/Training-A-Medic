@@ -1,0 +1,49 @@
+# .NET build artifacts
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+[Oo]bj/
+[Bb]in/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+BenchmarkDotNet.Artifacts/
+artifacts/
+project.lock.json
+project.fragment.lock.json
+
+# Node / React
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+*.sw?
+*.suo
+*.ntvs*
+*.njsproj
+
+# SQL scratch files
+fix_migrations.sql

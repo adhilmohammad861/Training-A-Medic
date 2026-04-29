@@ -1,0 +1,158 @@
+/* ── App Shell — persistent top navbar ───────────────────────────────────── */
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  background: #f5f6fa;
+}
+
+.shell-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 56px;
+  padding: 0 24px;
+  background: #1a1f36;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+/* Brand / Home button */
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0 16px 0 0;
+  color: #fff;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.shell-logo { font-size: 1.3rem; line-height: 1; }
+.shell-brand-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #fff;
+}
+.shell-brand:hover .shell-brand-text { color: #a5b4fc; }
+
+/* Divider */
+.shell-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255,255,255,0.15);
+  margin: 0 8px;
+}
+
+/* Nav tabs */
+.shell-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: 8px;
+}
+.shell-tab {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: rgba(255,255,255,0.65);
+  transition: background 0.15s, color 0.15s;
+}
+.shell-tab:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.shell-tab.active { background: rgba(165,180,252,0.18); color: #a5b4fc; }
+
+/* Spacer pushes user area to the right */
+.shell-spacer { flex: 1; }
+
+/* User area */
+.shell-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.shell-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.shell-user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+.shell-email {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.85);
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shell-role-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #a5b4fc;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.shell-signout {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 6px;
+  color: rgba(255,255,255,0.8);
+  cursor: pointer;
+  font-size: 0.82rem;
+  padding: 5px 12px;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.shell-signout:hover { background: rgba(255,255,255,0.18); color: #fff; }
+
+/* Page content area */
+.shell-content {
+  flex: 1;
+  padding: 0;
+}
+
+/* ── Breadcrumb ───────────────────────────────────────────────────────────── */
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 4px;
+}
+.page-breadcrumb-link {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #4f46e5;
+  font-size: 0.85rem;
+  padding: 0;
+  text-decoration: underline;
+}
+.page-breadcrumb-link:hover { color: #3730a3; }
+.page-breadcrumb-sep { color: #ccc; }
+.page-breadcrumb-current { color: #555; }
+
+/* ── Page loading state ──────────────────────────────────────────────────── */
+.page-muted { padding: 48px 24px; text-align: center; color: #999; font-size: 0.95rem; }
